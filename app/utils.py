@@ -581,11 +581,11 @@ def add_test_dates_from_ss():
 
     # --- SAT table (new layout) ---
     # Read columns: A (test date), B (reg), C (late reg)
-    # Score release dates come from a separate table at E2:F13 (E = test date, F = score release), matched by test date
-    sat_a = sheet.values().get(spreadsheetId=SPREADSHEET_ID, range='Test dates!A2:A13').execute().get('values', [])
-    sat_b = sheet.values().get(spreadsheetId=SPREADSHEET_ID, range='Test dates!B2:B13').execute().get('values', [])
-    sat_c = sheet.values().get(spreadsheetId=SPREADSHEET_ID, range='Test dates!C2:C13').execute().get('values', [])
-    sat_release_rows = sheet.values().get(spreadsheetId=SPREADSHEET_ID, range='Test dates!E2:F13').execute().get('values', [])
+    # Score release dates come from a separate table at E2:F15 (E = test date, F = score release), matched by test date
+    sat_a = sheet.values().get(spreadsheetId=SPREADSHEET_ID, range='Test dates!A2:A15').execute().get('values', [])
+    sat_b = sheet.values().get(spreadsheetId=SPREADSHEET_ID, range='Test dates!B2:B15').execute().get('values', [])
+    sat_c = sheet.values().get(spreadsheetId=SPREADSHEET_ID, range='Test dates!C2:C15').execute().get('values', [])
+    sat_release_rows = sheet.values().get(spreadsheetId=SPREADSHEET_ID, range='Test dates!E2:F15').execute().get('values', [])
 
     # normalize to lists of strings (may be nested lists from API)
     def cell_str(cell_list, idx):
@@ -692,7 +692,7 @@ def add_test_dates_from_ss():
     # Fetch ACT dates
     act_result = sheet.values().get(
         spreadsheetId=SPREADSHEET_ID,
-        range='Test dates!A15:E33'
+        range='Test dates!A7:E33'
     ).execute()
     act_values = act_result.get('values', [])
 
